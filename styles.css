@@ -345,7 +345,27 @@ h2 {
 }
 
 .split {
-  background: rgba(255, 247, 239, 0.05);
+  background: rgba(8, 7, 18, 0.2);
+}
+
+.split .section-heading {
+  max-width: 34rem;
+}
+
+.split h2 {
+  max-width: 8ch;
+  color: var(--paper);
+  font-size: clamp(3rem, 7vw, 6.8rem);
+  line-height: 0.9;
+}
+
+.section-copy {
+  max-width: 22rem;
+  margin: 1.15rem 0 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-weight: 800;
+  line-height: 1.3;
 }
 
 .link-row {
@@ -353,21 +373,24 @@ h2 {
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: 1rem;
-  min-height: 5.2rem;
-  padding: 1rem 1.2rem;
+  min-height: 5.8rem;
+  padding: 1.1rem 1.25rem;
+  border-color: rgba(255, 43, 16, 0.32);
+  background: linear-gradient(135deg, rgba(23, 21, 63, 0.92), rgba(8, 7, 18, 0.78));
 }
 
 .link-row span {
-  font-size: clamp(1.25rem, 3vw, 2rem);
+  color: var(--paper);
+  font-size: clamp(1.2rem, 2.4vw, 2rem);
   font-weight: 900;
 }
 
 .link-row::after {
-  width: 2rem;
-  height: 2rem;
-  border-radius: 999px;
-  color: var(--ink);
-  background: var(--red);
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 0.35rem;
+  color: var(--paper);
+  background: var(--electric);
   content: ">";
   display: inline-flex;
   align-items: center;
@@ -378,6 +401,7 @@ h2 {
 .link-row small {
   grid-column: 1;
   grid-row: 2;
+  color: var(--muted);
 }
 
 .music-section {
@@ -386,6 +410,24 @@ h2 {
 
 .music-grid {
   grid-template-columns: repeat(2, 1fr);
+}
+
+.platform-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.platform-logo {
+  display: block;
+  width: 2.15rem;
+  height: 2.15rem;
+  object-fit: contain;
+}
+
+.platform-head .card-kicker {
+  margin: 0;
 }
 
 .spotify {

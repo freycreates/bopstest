@@ -1,4 +1,4 @@
-const META_PIXEL_ID = "56283984546269";
+const META_PIXEL_ID = "562839845464269";
 const CONSENT_KEY = "bopsMarketingCookies";
 const UTM_KEY = "bopsCampaign";
 

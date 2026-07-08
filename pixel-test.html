@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BOPS Pixel Test</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+      body {
+        display: grid;
+        min-height: 100vh;
+        place-items: center;
+        padding: 1rem;
+      }
+
+      .pixel-test {
+        display: grid;
+        justify-items: center;
+        gap: 1.5rem;
+        width: min(100%, 34rem);
+        text-align: center;
+      }
+
+      .pixel-test img {
+        width: min(88vw, 28rem);
+        height: auto;
+        filter: drop-shadow(var(--shadow));
+      }
+
+      .pixel-test h1 {
+        margin: 0;
+        color: var(--paper);
+        font-size: clamp(2rem, 8vw, 4.5rem);
+        font-weight: 900;
+        line-height: 0.95;
+      }
+
+      .pixel-test p {
+        max-width: 28rem;
+        margin: 0;
+        color: var(--muted);
+        font-weight: 700;
+        line-height: 1.45;
+      }
+
+      .test-result {
+        min-height: 1.5rem;
+        color: var(--red);
+        font-size: 0.9rem;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="pixel-test">
+      <img src="assets/bops-logo-red.png" alt="BOPS">
+      <h1>Pixel Test</h1>
+      <p>Accept marketing cookies first, then click the button. Meta Events Manager should show a custom event called <strong>PixelTestClick</strong>.</p>
+      <button class="button primary" type="button" data-pixel-test-button>Click on Me to Test</button>
+      <p class="test-result" data-test-result aria-live="polite"></p>
+    </main>
+
+    <div class="cookie-banner" data-cookie-banner hidden>
+      <div>
+        <strong>Marketing cookies?</strong>
+        <p>Accept to let this page fire a Meta Pixel test event.</p>
+      </div>
+      <div class="cookie-actions">
+        <button type="button" class="cookie-button ghost" data-cookie-decline>Decline</button>
+        <button type="button" class="cookie-button" data-cookie-accept>Accept marketing cookies</button>
+      </div>
+    </div>
+
+    <script src="tracking.js"></script>
+    <script>
+      document.querySelector("[data-pixel-test-button]").addEventListener("click", () => {
+        trackMetaEvent("PixelTestClick", "Client proof button", {
+          page: "pixel-test",
+          clicked_at: new Date().toISOString(),
+        });
+
+        document.querySelector("[data-test-result]").textContent =
+          window.fbq ? "PixelTestClick sent" : "Accept marketing cookies first";
+      });
+    </script>
+  </body>
+</html>
